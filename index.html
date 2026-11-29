@@ -7,18 +7,17 @@
 <style>
   body { margin: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: system-ui, sans-serif; }
   button { font: inherit; font-size: 1rem; padding: 8px 16px; cursor: pointer; }
-  video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: none; }
+  #black { position: fixed; inset: 0; background: #000; cursor: none; display: none; }
 </style>
 </head>
 <body>
   <h1>funniest joke</h1>
   <button id="go">show me the joke</button>
-  <video id="cam" autoplay playsinline muted></video>
+  <div id="black"></div>
 <script>
-  document.getElementById('go').onclick = async () => {
-    const cam = document.getElementById('cam');
-    cam.srcObject = await navigator.mediaDevices.getUserMedia({ video: true });
-    cam.style.display = 'block';
+  document.getElementById('go').onclick = () => {
+    document.getElementById('black').style.display = 'block';
+    document.documentElement.requestFullscreen?.().catch(() => {});
   };
 </script>
 </body>
